@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>CPE102 Practical Exam</title>
 <meta name="claude:search" content="ห้องสอบจำลอง Practical วิชา CPE102 Computer Programming เขียน C++ ในเบราว์เซอร์ เลือกชุดข้อสอบ จับเวลา แล้วกดส่งตรวจกับชุดทดสอบลับ โจทย์มีสามแบบคือเติมโค้ด แก้โค้ดที่มีบั๊ก และเขียนตาม flowchart คะแนนลดลงตามจำนวนครั้งที่ส่งผิด คล้ายระบบ online judge แบบห้องสอบมหาวิทยาลัย">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +14,7 @@
    PICTURE: the working editor + problem sheet itself.
    COLOUR/TYPE: paper white, ink, one emerald for pass, one rose for fail; IBM Plex Sans Thai + JetBrains Mono.
    LAYOUT: start form in one column; exam = tabs strip, problem sheet left, editor right (stacked under 960px). */
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#0f1311);--paper:light-dark(#ffffff,#171c19);--ink:light-dark(#17191c,#e8ece9);--mute:light-dark(#5d6670,#9aa59f);--line:light-dark(#dfe3dd,#2a322d);--ok:light-dark(#007a4d,#3fd394);--okbg:light-dark(#e3f5ec,#123324);--bad:light-dark(#c2264e,#ff6f91);--badbg:light-dark(#fde8ee,#3a1521);--warn:light-dark(#a15c00,#f0b45a);--code:light-dark(#fbfbf8,#101412);--acc:light-dark(#17191c,#e8ece9)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--soft:#f5f5f5;--paper:#ffffff;--ink:#17191c;--mute:#5d6670;--line:#dfe3dd;--ok:#007a4d;--okbg:#e3f5ec;--bad:#c2264e;--badbg:#fde8ee;--warn:#a15c00;--code:#fbfbf8;--acc:#17191c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{line-height:1.2;margin:0}code,pre,textarea,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
@@ -80,29 +80,45 @@ table.pen{border-collapse:collapse;width:100%;font-size:15px}table.pen td,table.
 #exam{min-height:100vh;display:flex;flex-direction:column}
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px max(3vw,12px);background:var(--paper);border-bottom:1px solid var(--line)}
 .bar h2{font-size:17px;margin-right:auto}.bar .mute{color:var(--mute);font-weight:400}
-.timer{font:600 20px "JetBrains Mono",monospace;padding:4px 12px;border-radius:8px;background:var(--bg);white-space:nowrap}.timer.low{color:var(--bad);background:var(--badbg)}
+.timer{font:600 20px "JetBrains Mono",monospace;padding:4px 12px;border-radius:8px;background:var(--soft);white-space:nowrap}.timer.low{color:var(--bad);background:var(--badbg)}
 .score{font-weight:700;white-space:nowrap}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px max(3vw,12px) 0}
-.tab{flex:none;display:grid;gap:2px;text-align:left;min-height:56px;padding:8px 14px;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;background:var(--bg);color:var(--ink);cursor:pointer;max-width:240px}
+.tab{flex:none;display:grid;gap:2px;text-align:left;min-height:56px;padding:8px 14px;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;background:var(--soft);color:var(--ink);cursor:pointer;max-width:240px}
 .tab small{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab[aria-selected=true]{background:var(--paper);box-shadow:inset 0 3px 0 var(--ink)}
 .tab .st-ok{color:var(--ok);font-weight:700}.tab .st-bad{color:var(--bad);font-weight:700}
-.work{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;background:var(--paper);border-top:1px solid var(--line)}
+.work{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;background:var(--paper);border-top:1px solid var(--line)}
 @media(max-width:960px){.work{grid-template-columns:minmax(0,1fr)}}
 .sheet{padding:20px max(2.5vw,14px) 40px;border-right:1px solid var(--line)}
 .sheet h3{font-size:24px;margin:4px 0 6px;text-wrap:balance}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mute);margin-bottom:12px}
 .sheet h4{font-size:16px;margin:16px 0 4px}.sheet ul{margin:0;padding-left:20px}.sheet p{margin:0 0 10px}
-.kind-note{background:var(--bg);border-left:4px solid var(--ink);padding:10px 12px;border-radius:0 8px 8px 0}
+.kind-note{background:var(--soft);border-left:4px solid var(--ink);padding:10px 12px;border-radius:0 8px 8px 0}
 .flow{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;cursor:zoom-in}.flow img{width:100%;height:auto;display:block}
 .samp{width:100%;border-collapse:collapse;margin-top:6px}.samp th{text-align:left;font-size:14px;color:var(--mute);padding:6px}.samp td{vertical-align:top;border:1px solid var(--line);padding:0}
 .samp pre{margin:0;padding:8px 10px;font-size:14px;background:var(--code);white-space:pre-wrap}
 .ide{display:flex;flex-direction:column;padding:14px max(2vw,12px) 24px;gap:10px}
-.edwrap{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--code);min-height:420px;height:62vh}
-.gut{padding:12px 8px;text-align:right;color:var(--mute);font:14px/1.55 "JetBrains Mono",monospace;user-select:none;overflow:hidden;white-space:pre;background:var(--bg);min-width:3.2em}
-.gut .err{color:var(--bad);font-weight:700}
-textarea#code{flex:1;border:0;resize:none;padding:12px;font-size:14px;line-height:1.55;background:transparent;color:var(--ink);white-space:pre;overflow:auto;tab-size:4}
+.vsc{display:flex;flex-direction:column;border:1px solid #d4d4d4;border-radius:8px;overflow:hidden;background:#fff;min-height:440px;height:64vh}
+.vsc:focus-within{border-color:#005fb8}
+.vtabs{flex:none;display:flex;height:35px;background:#f3f3f3;border-bottom:1px solid #e5e5e5}
+.vtab{display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;color:#333;font:13px "IBM Plex Sans Thai",system-ui,sans-serif;border-top:1px solid #005fb8;border-right:1px solid #e5e5e5;margin-top:-1px}
+.vtab i{font:700 10px "JetBrains Mono",monospace;font-style:normal;color:#fff;background:#0a6ebd;border-radius:3px;padding:1px 4px}
+.vbody{flex:1;display:flex;min-height:0}
+.gut{flex:none;overflow:hidden;background:#fff;color:#6e7681;font:14px/21px "JetBrains Mono",Consolas,"Cascadia Code",Menlo,monospace;text-align:right;user-select:none;min-width:58px}
+.gut>div{padding-top:8px}.gut .ln{height:21px;padding:0 16px 0 12px}.gut .on{color:#0b216f}.gut .err{color:#e51400;font-weight:700}
+.vcode{flex:1;position:relative;overflow:hidden;background:#fff}
+.vcode .cur,.vcode .errbg{position:absolute;left:0;right:0;height:21px;pointer-events:none}
+.vcode .cur{box-sizing:border-box;border:2px solid #eee}
+.vcode .errbg{background:#fde8e8}
+.hl,#code{font:14px/21px "JetBrains Mono",Consolas,"Cascadia Code",Menlo,monospace;font-variant-ligatures:none;letter-spacing:0;padding:8px 12px 24px;margin:0;tab-size:4;-moz-tab-size:4;white-space:pre;word-spacing:0;border:0}
+.hl{position:absolute;left:0;top:0;pointer-events:none;color:#000;will-change:transform}
+#code{position:absolute;inset:0;width:100%;height:100%;resize:none;outline:none;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:#000;overflow:auto}
+#code::selection{background:#add6ff;-webkit-text-fill-color:transparent}
+.t-c{color:#008000}.t-s{color:#a31515}.t-n{color:#098658}.t-k{color:#0000ff}.t-ctl{color:#af00db}.t-ty{color:#267f99}.t-f{color:#795e26}.t-v{color:#001080}
+.t-b{background:#fff1b8;color:#a15c00;border-radius:2px}
+.vstatus{flex:none;display:flex;gap:18px;align-items:center;height:24px;padding:0 12px;background:#007acc;color:#fff;font:12px "IBM Plex Sans Thai",system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+.vstatus span:first-child{margin-right:auto}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.actions .hint{margin-left:auto}
-.verdict{border-radius:12px;padding:12px 14px;font-weight:500}.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--badbg);color:var(--bad)}.verdict.run{background:var(--bg);color:var(--mute)}
+.verdict{border-radius:12px;padding:12px 14px;font-weight:500}.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--badbg);color:var(--bad)}.verdict.run{background:var(--soft);color:var(--mute)}
 .verdict .msg{display:block;font-weight:400;color:var(--ink);margin-top:4px;font-size:15px}
 .hlist{list-style:none;margin:0;padding:0;font-size:14px;color:var(--mute)}.hlist li{padding:4px 0;border-bottom:1px dashed var(--line)}
 </style>
@@ -112,8 +128,19 @@ textarea#code{flex:1;border:0;resize:none;padding:12px;font-size:14px;line-heigh
   <div class="work">
     <article class="sheet" id="sheet"></article>
     <section class="ide">
-      <div class="actions"><b>โค้ดของคุณ</b><span class="hint">Tab = เว้น 4 ช่อง · Ctrl+Enter = ส่งตรวจ</span></div>
-      <div class="edwrap"><div class="gut" id="gut" aria-hidden="true"></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="โค้ด C++"></textarea></div>
+      <div class="actions"><b>โค้ดของคุณ</b><span class="hint">Ctrl+Enter = ส่งตรวจ · Ctrl+/ = คอมเมนต์ · Alt+↑↓ = ย้ายบรรทัด</span></div>
+      <div class="vsc">
+        <div class="vtabs"><div class="vtab"><i>C++</i>main.cpp</div></div>
+        <div class="vbody">
+          <div class="gut" id="gut" aria-hidden="true"><div id="gutIn"></div></div>
+          <div class="vcode" id="vcode">
+            <div class="errbg hidden" id="errbg"></div><div class="cur" id="cur"></div>
+            <pre class="hl" id="hl" aria-hidden="true"></pre>
+            <textarea id="code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="โค้ด C++"></textarea>
+          </div>
+        </div>
+        <div class="vstatus"><span id="stPos">Ln 1, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span>C++</span></div>
+      </div>
       <div class="actions"><button class="btn primary" id="submitBtn">ส่งตรวจ</button><button class="btn" id="resetBtn">คืนค่าโค้ดเริ่มต้น</button></div>
       <div id="verdict"></div>
       <ul class="hlist" id="hlist"></ul>
@@ -216,14 +243,121 @@ function openProblem(i) {
 $('zoom').onclick = () => $('zoom').classList.add('hidden');
 function saveCode() { if (!S || S.done) return; S.codes[probs()[cur].id] = $('code').value; save(); }
 let errLine = 0;
-function gutter() { const n = $('code').value.split('\n').length; let s = ''; for (let k = 1; k <= n; k++) s += (k === errLine ? `<span class="err">${k}</span>` : k) + '\n'; $('gut').innerHTML = s; $('gut').scrollTop = $('code').scrollTop; }
-$('code').addEventListener('input', () => { gutter(); clearTimeout(window.__sv); window.__sv = setTimeout(saveCode, 400); });
-$('code').addEventListener('scroll', () => { $('gut').scrollTop = $('code').scrollTop; });
-$('code').addEventListener('keydown', (e) => {
-  const ta = e.target;
-  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doSubmit(); return; }
-  if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText('    ', s, ta.selectionEnd, 'end'); gutter(); return; }
-  if (e.key === 'Enter' && !ta.readOnly) { const s = ta.selectionStart; const ls = ta.value.lastIndexOf('\n', s - 1) + 1; const ind = /^[ \t]*/.exec(ta.value.slice(ls, s))[0]; const extra = ta.value[s - 1] === '{' ? '    ' : ''; e.preventDefault(); ta.setRangeText('\n' + ind + extra, s, ta.selectionEnd, 'end'); gutter(); }
+// ---------- VS Code-like editor ----------
+const TA = $('code'), HL = $('hl'), GUT = $('gut'), GIN = $('gutIn'), CUR = $('cur'), ERRBG = $('errbg'), LH = 21, TOPPAD = 8;
+const W = (s) => new Set(s.split(' '));
+const CTL = W('if else while do for switch case default break continue return goto try catch throw');
+const KW = W('int double float char bool void long short unsigned signed const auto static struct class enum typedef using namespace new delete sizeof true false nullptr NULL public private protected');
+const TY = W('string std size_t vector');
+const VAR = W('cout cin cerr endl');
+const RX = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(^[ \t]*#[ \t]*\w+)([^\n]*)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\d+(?:\.\d*)?(?:[eE][+-]?\d+)?[fFuUlL]*|\.\d+)|([A-Za-z_]\w*)(\s*\()?/gm;
+const X = (s) => s.replace(/[&<>]/g, c => c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;');
+function hlHtml(src) {
+  let out = '', last = 0, m; RX.lastIndex = 0;
+  while ((m = RX.exec(src))) {
+    out += X(src.slice(last, m.index)); last = RX.lastIndex;
+    if (m[1] !== undefined) out += `<span class="t-c">${X(m[1])}</span>`;
+    else if (m[2] !== undefined) out += `<span class="t-ctl">${X(m[2])}</span>` + (/^\s*[<"]/.test(m[3]) ? `<span class="t-s">${X(m[3])}</span>` : X(m[3]));
+    else if (m[4] !== undefined) out += `<span class="t-s">${X(m[4])}</span>`;
+    else if (m[5] !== undefined) out += `<span class="t-n">${X(m[5])}</span>`;
+    else {
+      const w = m[6], call = m[7] || '';
+      const cls = /^_{3,}$/.test(w) ? 't-b' : CTL.has(w) ? 't-ctl' : KW.has(w) ? 't-k' : TY.has(w) ? 't-ty' : call ? 't-f' : 't-v';
+      out += `<span class="${cls}">${w}</span>` + X(call);
+    }
+  }
+  return out + X(src.slice(last)) + '\n';
+}
+function caretInfo() { const v = TA.value, e = TA.selectionDirection === 'backward' ? TA.selectionStart : TA.selectionEnd; const ls = v.lastIndexOf('\n', e - 1) + 1; return { line: v.slice(0, e).split('\n').length, col: e - ls + 1, ls }; }
+function updateCaret() {
+  const c = caretInfo(), sel = Math.abs(TA.selectionEnd - TA.selectionStart);
+  $('stPos').textContent = `Ln ${c.line}, Col ${c.col}` + (sel ? ` (${sel} selected)` : '');
+  CUR.style.top = (TOPPAD + (c.line - 1) * LH - TA.scrollTop) + 'px';
+  CUR.classList.toggle('hidden', !!sel && TA.value.slice(TA.selectionStart, TA.selectionEnd).includes('\n'));
+  const on = GIN.children[c.line - 1]; GIN.querySelectorAll('.on').forEach(x => x.classList.remove('on')); if (on) on.classList.add('on');
+}
+function syncScroll() {
+  HL.style.transform = `translate(${-TA.scrollLeft}px,${-TA.scrollTop}px)`; GIN.style.transform = `translateY(${-TA.scrollTop}px)`;
+  const c = caretInfo(); CUR.style.top = (TOPPAD + (c.line - 1) * LH - TA.scrollTop) + 'px';
+  if (errLine) ERRBG.style.top = (TOPPAD + (errLine - 1) * LH - TA.scrollTop) + 'px';
+}
+function gutter() {
+  const v = TA.value, n = v.split('\n').length; HL.innerHTML = hlHtml(v);
+  let s = ''; for (let k = 1; k <= n; k++) s += `<div class="ln${k === errLine ? ' err' : ''}">${k}</div>`; GIN.innerHTML = s;
+  GUT.style.minWidth = (String(n).length > 2 ? 14 + String(n).length * 8.4 + 28 : 58) + 'px';
+  ERRBG.classList.toggle('hidden', !errLine); syncScroll(); updateCaret();
+}
+TA.addEventListener('input', () => { gutter(); clearTimeout(window.__sv); window.__sv = setTimeout(saveCode, 400); });
+TA.addEventListener('scroll', syncScroll);
+['keyup', 'mouseup', 'focus', 'select'].forEach(ev => TA.addEventListener(ev, updateCaret));
+// edit helpers (execCommand keeps native Ctrl+Z undo)
+function ins(text) { TA.focus(); const ok = text === '' ? document.execCommand('delete') : document.execCommand('insertText', false, text); if (!ok) { TA.setRangeText(text, TA.selectionStart, TA.selectionEnd, 'end'); TA.dispatchEvent(new Event('input')); } }
+function put(s, e, text, a, b) { TA.setSelectionRange(s, e); ins(text); if (a !== undefined) TA.setSelectionRange(a, b === undefined ? a : b); updateCaret(); }
+function lineRange() { const v = TA.value; let s = TA.selectionStart, e = TA.selectionEnd; const ls = v.lastIndexOf('\n', s - 1) + 1; if (e > s && v[e - 1] === '\n') e--; let le = v.indexOf('\n', e); if (le < 0) le = v.length; return { ls, le, s, en: TA.selectionEnd }; }
+function mapLines(fn) {
+  const r = lineRange(), lines = TA.value.slice(r.ls, r.le).split('\n'), out = fn(lines);
+  const d0 = out[0].length - lines[0].length, dt = out.join('\n').length - lines.join('\n').length;
+  put(r.ls, r.le, out.join('\n'), Math.max(r.ls, r.s + d0), Math.max(r.ls, r.en + dt));
+}
+const OPEN = { '(': ')', '[': ']', '{': '}' }, CLOSE = new Set([')', ']', '}']), QUOTE = new Set(['"', "'"]);
+const okNext = (c) => c === undefined || /[\s)\]};,:>]/.test(c);
+const CTRL_LINE = /^\s*(?:\}\s*)?(?:else\s+if\s*\(.*\)|if\s*\(.*\)|while\s*\(.*\)|else)\s*$/;
+TA.addEventListener('keydown', (e) => {
+  const mod = e.ctrlKey || e.metaKey, k = e.key;
+  if (k === 'Enter' && mod) { e.preventDefault(); doSubmit(); return; }
+  requestAnimationFrame(updateCaret);
+  if (TA.readOnly || e.isComposing) return;
+  const v = TA.value, s = TA.selectionStart, en = TA.selectionEnd, ls = v.lastIndexOf('\n', s - 1) + 1, before = v.slice(ls, s), prev = v[s - 1], next = v[en];
+  if (k === 'Tab') {
+    e.preventDefault(); const multi = v.slice(s, en).includes('\n');
+    if (e.shiftKey) mapLines(L => L.map(x => x.startsWith('    ') ? x.slice(4) : x.startsWith('\t') ? x.slice(1) : x.replace(/^ {1,3}/, '')));
+    else if (multi) mapLines(L => L.map(x => x ? '    ' + x : x));
+    else put(s, en, ' '.repeat(4 - (before.length % 4)), s + 4 - (before.length % 4));
+    return;
+  }
+  if (mod && k === '/') { e.preventDefault(); mapLines(L => { const ne = L.filter(x => x.trim()); const un = ne.length && ne.every(x => /^\s*\/\//.test(x));
+    if (un) return L.map(x => x.replace(/^(\s*)\/\/ ?/, '$1'));
+    const ind = Math.min(...(ne.length ? ne : L).map(x => /^\s*/.exec(x)[0].length)); return L.map(x => x.trim() ? x.slice(0, ind) + '// ' + x.slice(ind) : x); }); return; }
+  if (mod && e.shiftKey && (k === 'K' || k === 'k')) { e.preventDefault(); const r = lineRange(); const a = r.le < v.length ? r.ls : Math.max(0, r.ls - 1), b = r.le < v.length ? r.le + 1 : r.le; put(a, b, '', Math.min(a, TA.value.length - (b - a))); return; }
+  if (e.altKey && (k === 'ArrowUp' || k === 'ArrowDown')) {
+    e.preventDefault(); const r = lineRange(), blk = v.slice(r.ls, r.le), up = k === 'ArrowUp';
+    if (e.shiftKey) { if (up) put(r.ls, r.ls, blk + '\n', r.s, r.en); else put(r.le, r.le, '\n' + blk, r.s + blk.length + 1, r.en + blk.length + 1); return; }
+    if (up) { if (!r.ls) return; const ps = v.lastIndexOf('\n', r.ls - 2) + 1, pl = v.slice(ps, r.ls - 1); put(ps, r.le, blk + '\n' + pl, r.s - pl.length - 1, r.en - pl.length - 1); }
+    else { if (r.le >= v.length) return; let ne = v.indexOf('\n', r.le + 1); if (ne < 0) ne = v.length; const nl = v.slice(r.le + 1, ne); put(r.ls, ne, nl + '\n' + blk, r.s + nl.length + 1, r.en + nl.length + 1); }
+    return;
+  }
+  if (k === 'Home' && !mod) { const act = TA.selectionDirection === 'backward' ? s : en, anc = TA.selectionDirection === 'backward' ? en : s; const als = v.lastIndexOf('\n', act - 1) + 1; const ind = /^[ \t]*/.exec(v.slice(als))[0].length;
+    const t = (act - als === ind) ? als : als + ind; e.preventDefault(); if (e.shiftKey) TA.setSelectionRange(Math.min(anc, t), Math.max(anc, t), t < anc ? 'backward' : 'forward'); else TA.setSelectionRange(t, t); updateCaret(); return; }
+  if (mod || e.altKey) return;
+  if (k === 'Enter') {
+    e.preventDefault(); const cur = /^[ \t]*/.exec(before)[0], trimmed = before.trimEnd(); let ind = cur;
+    const ps = ls > 0 ? v.lastIndexOf('\n', ls - 2) + 1 : -1, pline = ps >= 0 ? v.slice(ps, ls - 1) : '';
+    if (ps >= 0 && CTRL_LINE.test(pline) && !trimmed.endsWith('{')) ind = /^[ \t]*/.exec(pline)[0];
+    if (prev === '{' && next === '}' && s === en) { const t = '\n' + cur + '    \n' + cur; put(s, en, t, s + 1 + cur.length + 4); return; }
+    if (trimmed.endsWith('{') || (CTRL_LINE.test(trimmed) && !trimmed.endsWith('{'))) ind = (CTRL_LINE.test(trimmed) && !trimmed.endsWith('{') ? cur : ind) + '    ';
+    put(s, en, '\n' + ind, s + 1 + ind.length); return;
+  }
+  if (k === 'Backspace' && s === en && s > 0) {
+    if (OPEN[prev] === next || (QUOTE.has(prev) && prev === next)) { TA.setSelectionRange(s - 1, s + 1); ins(''); updateCaret(); e.preventDefault(); return; }
+    if (before && !before.trim() && before.endsWith(' ')) { const n = Math.min(before.length, (before.length % 4) || 4); TA.setSelectionRange(s - n, s); ins(''); updateCaret(); e.preventDefault(); return; }
+    return;
+  }
+  if (k.length !== 1) return;
+  if (CLOSE.has(k) && s === en && next === k) { e.preventDefault(); TA.setSelectionRange(s + 1, s + 1); updateCaret(); return; }
+  if (QUOTE.has(k)) {
+    e.preventDefault();
+    if (s !== en) { put(s, en, k + v.slice(s, en) + k, s + 1, en + 1); return; }
+    if (next === k) { TA.setSelectionRange(s + 1, s + 1); updateCaret(); return; }
+    if (okNext(next) && !/\w/.test(prev || '')) put(s, en, k + k, s + 1); else put(s, en, k, s + 1);
+    return;
+  }
+  if (OPEN[k]) {
+    e.preventDefault();
+    if (s !== en) { put(s, en, k + v.slice(s, en) + OPEN[k], s + 1, en + 1); return; }
+    if (okNext(next)) put(s, en, k + OPEN[k], s + 1); else put(s, en, k, s + 1);
+    return;
+  }
+  if (k === '}' && before && !before.trim() && before.endsWith(' ')) { e.preventDefault(); const n = Math.min(4, before.length); put(s - n, en, '}', s - n + 1); return; }
 });
 $('resetBtn').onclick = async () => { if (await ask('คืนค่าโค้ดเริ่มต้นของข้อนี้? โค้ดที่เขียนไว้จะหายทั้งหมด')) { $('code').value = probs()[cur].starter; errLine = 0; gutter(); saveCode(); } };
 function judge(src, tests) {
